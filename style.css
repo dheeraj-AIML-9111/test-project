@@ -1,0 +1,234 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    }
+    
+    body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#050816;
+    }
+    
+    body::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(
+    135deg,
+    #00f5ff,
+    #7b2cff,
+    #ff00c8
+    );
+    filter:blur(180px);
+    opacity:.4;
+    animation:bgMove 10s infinite alternate;
+    }
+    
+    @keyframes bgMove{
+    from{
+    transform:translate(-100px,-50px);
+    }
+    to{
+    transform:translate(100px,50px);
+    }
+    }
+    
+    .bg-animation span{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    animation:float 12s infinite linear;
+    }
+    
+    .bg-animation span:nth-child(1){
+    width:250px;
+    height:250px;
+    left:5%;
+    top:10%;
+    }
+    
+    .bg-animation span:nth-child(2){
+    width:150px;
+    height:150px;
+    right:10%;
+    top:20%;
+    }
+    
+    .bg-animation span:nth-child(3){
+    width:200px;
+    height:200px;
+    bottom:10%;
+    left:20%;
+    }
+    
+    .bg-animation span:nth-child(4){
+    width:300px;
+    height:300px;
+    right:-50px;
+    bottom:-50px;
+    }
+    
+    @keyframes float{
+    50%{
+    transform:translateY(-40px);
+    }
+    }
+    
+    .card{
+    position:relative;
+    width:450px;
+    padding:40px;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(30px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:30px;
+    box-shadow:
+    0 0 50px rgba(0,255,255,.15),
+    0 0 100px rgba(123,44,255,.15);
+    overflow:hidden;
+    z-index:10;
+    }
+    
+    .toggle-box{
+    display:flex;
+    background:rgba(255,255,255,.05);
+    border-radius:15px;
+    padding:5px;
+    margin-bottom:35px;
+    }
+    
+    .toggle-box button{
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    background:none;
+    color:white;
+    font-size:16px;
+    border-radius:12px;
+    transition:.4s;
+    }
+    
+    .toggle-box button.active{
+    background:linear-gradient(
+    135deg,
+    #00f5ff,
+    #7b2cff
+    );
+    }
+    
+    .form{
+    display:none;
+    animation:fade .5s ease;
+    }
+    
+    .active-form{
+    display:block;
+    }
+    
+    @keyframes fade{
+    from{
+    opacity:0;
+    transform:translateY(20px);
+    }
+    to{
+    opacity:1;
+    transform:translateY(0);
+    }
+    }
+    
+    .form h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    }
+    
+    .input-box{
+    position:relative;
+    margin-bottom:25px;
+    }
+    
+    .input-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    }
+    
+    .input-box label{
+    position:absolute;
+    left:15px;
+    top:15px;
+    color:#ccc;
+    transition:.3s;
+    pointer-events:none;
+    }
+    
+    .input-box input:focus + label,
+    .input-box input:valid + label{
+    top:-10px;
+    left:10px;
+    font-size:12px;
+    padding:0 8px;
+    background:#050816;
+    color:#00f5ff;
+    }
+    
+    .submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(
+    135deg,
+    #00f5ff,
+    #7b2cff,
+    #ff00c8
+    );
+    background-size:300% 300%;
+    animation:btnGlow 4s infinite;
+    transition:.4s;
+    }
+    
+    @keyframes btnGlow{
+    0%{
+    background-position:0% 50%;
+    }
+    50%{
+    background-position:100% 50%;
+    }
+    100%{
+    background-position:0% 50%;
+    }
+    }
+    
+    .submit-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:
+    0 0 20px #00f5ff,
+    0 0 40px #7b2cff;
+    }
+    
+    @media(max-width:500px){
+    
+    .card{
+    width:92%;
+    padding:25px;
+    }
+    
+    }
